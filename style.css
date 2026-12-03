@@ -1,0 +1,2912 @@
+
+/* =========================================
+   1. CSS VARIABLES
+========================================= */
+
+:root {
+    --primary: #F97316;
+    --primary-dark: #C2410C;
+    --secondary: #EA580C;
+    --background: #FFF7ED;
+    --white: #FFFFFF;
+    --heading: #1F2937;
+    --text: #6B7280;
+    --border: #E5E7EB;
+
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --radius: 12px;
+    --transition: all 0.25s ease;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================
+   2. GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--heading);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.container {
+    width: 90%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 5rem 0;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   3. ACCESSIBILITY
+========================================= */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 15px;
+    padding: 12px 20px;
+    background: var(--heading);
+    color: var(--white);
+    z-index: 2000;
+    border-radius: 6px;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+
+/* =========================================
+   4. HEADER AND NAVIGATION
+========================================= */
+
+.header {
+    background: var(--white);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 80px;
+    gap: 1.5rem;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--heading);
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--primary-dark);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--heading);
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--primary-dark);
+}
+
+
+/* =========================================
+   5. BUTTONS
+========================================= */
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: var(--primary-dark);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: #9A3412;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+
+/* =========================================
+   6. RESPONSIVE NAVIGATION
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        padding: 1.2rem 0;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    html {
+        scroll-padding-top: 220px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .nav-links {
+        gap: 0.8rem;
+    }
+
+    .nav-links a {
+        font-size: 0.8rem;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+}
+
+
+/* =========================================
+   7. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+
+/* =========================================
+   8. HERO SECTION
+========================================= */
+
+.hero {
+    padding: 6rem 0;
+    background: linear-gradient(
+        135deg,
+        #FFF7ED 0%,
+        #FFEDD5 100%
+    );
+    overflow: hidden;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+}
+
+
+/* Hero Content */
+
+.hero-content {
+    animation: heroFadeIn 0.9s ease both;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    background: #FED7AA;
+    color: #9A3412;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1.5px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: var(--primary-dark);
+}
+
+.hero-content > p {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    max-width: 550px;
+    margin-bottom: 2rem;
+}
+
+
+/* Hero Buttons */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary-dark);
+    border: 2px solid var(--primary-dark);
+}
+
+.btn-outline:hover {
+    background: var(--primary-dark);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+
+/* Hero Statistics */
+
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+}
+
+.stat h3 {
+    color: var(--primary-dark);
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.stat p {
+    font-size: 0.9rem;
+    color: var(--text);
+}
+
+.demo-note {
+    display: block;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: var(--text);
+}
+
+
+/* Hero Image */
+
+.hero-image {
+    position: relative;
+    animation: heroFadeIn 1.2s ease both;
+}
+
+.hero-image > img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(154, 52, 18, 0.18);
+}
+
+
+/* Floating Cards */
+
+.floating-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    padding: 16px 20px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.floating-icon {
+    font-size: 2rem;
+}
+
+.floating-card strong {
+    color: var(--heading);
+    font-size: 1rem;
+}
+
+.floating-card p {
+    color: var(--text);
+    font-size: 0.8rem;
+}
+
+.delivery-card {
+    top: 30px;
+    left: -25px;
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+.rating-card {
+    bottom: 30px;
+    right: -20px;
+    animation: floatCard 4s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+
+/* =========================================
+   9. HERO ANIMATIONS
+========================================= */
+
+@keyframes heroFadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes floatCard {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+}
+
+
+/* =========================================
+   10. HERO RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .hero {
+        padding: 4rem 0;
+    }
+
+    .hero-container {
+        gap: 2rem;
+    }
+
+    .hero-image > img {
+        height: 430px;
+    }
+
+    .hero-stats {
+        gap: 1.5rem;
+    }
+
+    .delivery-card {
+        left: -10px;
+    }
+
+    .rating-card {
+        right: -10px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 3rem 0;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .hero-image > img {
+        height: 400px;
+    }
+
+    .delivery-card {
+        left: 10px;
+        top: 15px;
+    }
+
+    .rating-card {
+        right: 10px;
+        bottom: 15px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .hero-content h1 {
+        font-size: 2.3rem;
+    }
+
+    .hero-content > p {
+        font-size: 0.95rem;
+    }
+
+    .hero-image > img {
+        height: 300px;
+        border-radius: 20px;
+    }
+
+    .hero-stats {
+        gap: 1.2rem;
+    }
+
+    .stat h3 {
+        font-size: 1.4rem;
+    }
+
+    .stat p {
+        font-size: 0.75rem;
+    }
+
+    .floating-card {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .floating-icon {
+        font-size: 1.4rem;
+    }
+
+    .floating-card strong {
+        font-size: 0.8rem;
+    }
+
+    .floating-card p {
+        font-size: 0.65rem;
+    }
+
+}
+
+
+/* =========================================
+   11. COMMON SECTION HEADINGS
+========================================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-tag {
+    display: inline-block;
+    color: var(--primary-dark);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 0.8rem;
+}
+
+.section-heading h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+}
+
+.section-heading p {
+    font-size: 1rem;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.sample-note {
+    text-align: center;
+    font-size: 0.8rem;
+    margin-top: 2rem;
+    color: var(--text);
+}
+
+
+/* =========================================
+   12. FOOD CATEGORIES
+========================================= */
+
+.categories-section {
+    background: var(--white);
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.category-card {
+    background: var(--background);
+    padding: 1.5rem 0.8rem;
+    border: 1px solid #FED7AA;
+    border-radius: 18px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow);
+    border-color: var(--primary);
+}
+
+.category-card img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    border: 4px solid var(--white);
+    transition: var(--transition);
+}
+
+.category-card:hover img {
+    transform: scale(1.08);
+}
+
+.category-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+}
+
+.category-card p {
+    font-size: 0.8rem;
+}
+
+
+/* =========================================
+   13. POPULAR DISHES
+========================================= */
+
+.menu-section {
+    background: var(--background);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.food-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.food-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.food-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.food-image img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.food-card:hover .food-image img {
+    transform: scale(1.08);
+}
+
+.food-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.food-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.food-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    margin-bottom: 0.8rem;
+}
+
+.food-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.7rem;
+}
+
+.food-content > p {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.food-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+}
+
+.price {
+    font-family: var(--font-heading);
+    color: var(--primary-dark);
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.food-bottom .btn {
+    padding: 9px 16px;
+    font-size: 0.85rem;
+}
+
+
+/* =========================================
+   14. FEATURED RESTAURANTS
+========================================= */
+
+.restaurants-section {
+    background: var(--white);
+}
+
+.restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.restaurant-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-8px);
+}
+
+.restaurant-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.restaurant-image img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.restaurant-card:hover img {
+    transform: scale(1.08);
+}
+
+.restaurant-offer {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background: #166534;
+    color: var(--white);
+    padding: 7px 15px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.restaurant-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.restaurant-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.restaurant-content > p {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.restaurant-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    padding: 1rem 0;
+    margin-bottom: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.restaurant-content .btn {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+}
+
+
+/* =========================================
+   15. SPECIAL OFFERS
+========================================= */
+
+.offers {
+    padding: 5rem 0;
+    background: var(--background);
+}
+
+.offer-banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    background: linear-gradient(
+        135deg,
+        #9A3412,
+        #C2410C
+    );
+    padding: 4rem;
+    border-radius: 30px;
+    color: var(--white);
+    overflow: hidden;
+}
+
+.offer-tag {
+    display: inline-block;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.offer-content h2 {
+    color: var(--white);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.offer-content h3 {
+    color: var(--white);
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+.offer-content > p {
+    color: #FFF7ED;
+    margin-bottom: 1.5rem;
+}
+
+.coupon {
+    display: table;
+    border: 2px dashed rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    padding: 12px 25px;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.coupon strong {
+    letter-spacing: 2px;
+}
+
+.btn-white {
+    background: var(--white);
+    color: var(--primary-dark);
+}
+
+.btn-white:hover {
+    background: #FFEDD5;
+    transform: translateY(-3px);
+}
+
+.offer-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.offer-note {
+    display: block;
+    font-size: 0.75rem;
+    margin-top: 1rem;
+    color: #FFF7ED;
+}
+
+
+/* =========================================
+   16. CUSTOMER TESTIMONIALS
+========================================= */
+
+.testimonials-section {
+    background: var(--white);
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.testimonial-card {
+    background: var(--background);
+    padding: 2rem;
+    border: 1px solid #FED7AA;
+    border-radius: 20px;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.stars {
+    color: #B45309;
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+}
+
+.testimonial-card blockquote {
+    font-size: 0.95rem;
+    font-style: italic;
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+}
+
+.customer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid #FED7AA;
+    padding-top: 1.5rem;
+    margin-top: auto;
+}
+
+.customer-avatar {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--primary-dark);
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+}
+
+.customer h3 {
+    font-size: 1rem;
+}
+
+.customer p {
+    font-size: 0.8rem;
+}
+
+
+/* =========================================
+   17. MAIN CONTENT RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .menu-grid,
+    .restaurant-grid,
+    .testimonial-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .offer-banner {
+        padding: 3rem;
+        gap: 2rem;
+    }
+
+    .food-image img {
+        height: 220px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .section {
+        padding: 3.5rem 0;
+    }
+
+    .category-grid,
+    .menu-grid,
+    .restaurant-grid,
+    .testimonial-grid,
+    .offer-banner {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        padding: 1.5rem;
+    }
+
+    .section-heading {
+        margin-bottom: 2rem;
+    }
+
+    .offer-banner {
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .coupon {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .offer-image img {
+        height: 280px;
+    }
+
+    .offers {
+        padding: 3rem 0;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .section {
+        padding: 2.5rem 0;
+    }
+
+    .food-content,
+    .restaurant-content,
+    .testimonial-card {
+        padding: 1.2rem;
+    }
+
+    .food-image img,
+    .restaurant-image img {
+        height: 210px;
+    }
+
+    .food-content h3 {
+        font-size: 1.2rem;
+    }
+
+    .price {
+        font-size: 1.3rem;
+    }
+
+    .offer-banner {
+        padding: 1.5rem;
+        border-radius: 20px;
+    }
+
+    .offer-image img {
+        height: 220px;
+    }
+
+    .offer-content h3 {
+        font-size: 1.3rem;
+    }
+
+    .category-card img {
+        width: 90px;
+        height: 90px;
+    }
+
+}
+
+/* =========================================
+   18. ADD TO CART AND QUANTITY SYSTEM
+========================================= */
+
+
+/* Quantity Container */
+
+.quantity {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+
+/* Hide Radio Inputs */
+
+.qty-radio {
+    display: none;
+}
+
+
+/* Screen Reader Text */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+
+/* Add to Cart Button */
+
+.add-to-cart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: var(--transition);
+}
+
+.add-to-cart:hover {
+    background: #9A3412;
+    transform: translateY(-2px);
+}
+
+
+/* Quantity States */
+
+.qty-state {
+    display: none;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* Display Correct Quantity */
+
+.qty-radio[id$="-q0"]:checked ~ .q0,
+.qty-radio[id$="-q1"]:checked ~ .q1,
+.qty-radio[id$="-q2"]:checked ~ .q2,
+.qty-radio[id$="-q3"]:checked ~ .q3,
+.qty-radio[id$="-q4"]:checked ~ .q4,
+.qty-radio[id$="-q5"]:checked ~ .q5 {
+    display: flex;
+}
+
+
+/* Plus and Minus Buttons */
+
+.qty-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--primary-dark);
+    color: var(--white);
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: var(--transition);
+}
+
+.qty-button:hover {
+    background: #9A3412;
+}
+
+
+/* Quantity Number */
+
+.qty-number {
+    min-width: 20px;
+    text-align: center;
+    color: var(--heading);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+
+/* Maximum Quantity */
+
+.qty-button.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* Temporarily Hide Unconnected Cart Items */
+
+.cart-item {
+    display: none;
+}
+
+/* =========================================
+   19. SHOPPING CART DESIGN
+========================================= */
+
+.cart-section {
+    background: var(--background);
+}
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 2rem;
+}
+
+
+/* Selected Items Container */
+
+.cart-items {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.cart-items > h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+
+/* Individual Cart Item */
+
+.cart-item {
+    display: none;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition: var(--transition);
+}
+
+.cart-item:hover {
+    background: var(--background);
+    border-color: var(--primary);
+}
+
+.cart-item:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Cart Food Image */
+
+.cart-item img {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+
+/* Food Information */
+
+.cart-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-info strong {
+    display: block;
+    color: var(--heading);
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.cart-item-info small {
+    display: block;
+    color: var(--text);
+    font-size: 0.8rem;
+}
+
+.line-quantity {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+
+/* Food Price */
+
+.cart-price {
+    color: var(--primary-dark);
+    font-size: 1.1rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+
+/* Remove Button */
+
+.remove-item {
+    display: inline-block;
+    background: #FEE2E2;
+    color: #B91C1C;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: var(--transition);
+}
+
+.remove-item:hover {
+    background: #B91C1C;
+    color: var(--white);
+}
+
+
+/* Empty Cart */
+
+.empty-cart {
+    display: block;
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+.empty-cart > span {
+    display: block;
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.empty-cart h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.empty-cart p {
+    margin-bottom: 1.5rem;
+}
+
+
+/* Order Summary */
+
+.cart-summary {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 110px;
+}
+
+.cart-summary h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.summary-row strong {
+    color: var(--heading);
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    color: var(--heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.total-amount {
+    color: var(--primary-dark);
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.cart-summary .btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.cart-summary .sample-note {
+    margin-top: 1rem;
+}
+
+
+/* Responsive Cart */
+
+@media (max-width: 768px) {
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-summary {
+        position: static;
+    }
+
+    .cart-items,
+    .cart-summary {
+        padding: 1.5rem;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .cart-item {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+    }
+
+    .cart-item img {
+        width: 65px;
+        height: 65px;
+    }
+
+    .cart-item-info {
+        flex-basis: 60%;
+    }
+
+    .cart-price {
+        margin-right: auto;
+    }
+
+    .cart-items,
+    .cart-summary {
+        padding: 1rem;
+    }
+
+}
+/* =========================================
+   20. CART ITEM VISIBILITY
+========================================= */
+
+
+/* Show Pizza */
+
+body:has(input[name="qty-pizza"]:checked:not(#pizza-q0))
+.selected-pizza {
+    display: flex;
+}
+
+
+/* Show Burger */
+
+body:has(input[name="qty-burger"]:checked:not(#burger-q0))
+.selected-burger {
+    display: flex;
+}
+
+
+/* Show Biryani */
+
+body:has(input[name="qty-biryani"]:checked:not(#biryani-q0))
+.selected-biryani {
+    display: flex;
+}
+
+
+/* Show Noodles */
+
+body:has(input[name="qty-noodles"]:checked:not(#noodles-q0))
+.selected-noodles {
+    display: flex;
+}
+
+
+/* Show Chocolate Cake */
+
+body:has(input[name="qty-dessert"]:checked:not(#dessert-q0))
+.selected-dessert {
+    display: flex;
+}
+
+
+/* Show Fresh Mojito */
+
+body:has(input[name="qty-drinks"]:checked:not(#drinks-q0))
+.selected-drinks {
+    display: flex;
+}
+
+
+/* Show Pasta */
+
+body:has(input[name="qty-pasta"]:checked:not(#pasta-q0))
+.selected-pasta {
+    display: flex;
+}
+
+
+/* Show French Fries */
+
+body:has(input[name="qty-fries"]:checked:not(#fries-q0))
+.selected-fries {
+    display: flex;
+}
+
+
+/* Show Momos */
+
+body:has(input[name="qty-momos"]:checked:not(#momos-q0))
+.selected-momos {
+    display: flex;
+}
+
+
+/* Hide Empty Cart Message When Food Is Selected */
+
+body:has(.qty-radio:checked:not([id$="-q0"]))
+.empty-cart {
+    display: none;
+}
+
+
+/* Hide Checkout Button When Cart Is Empty */
+
+body:not(:has(.qty-radio:checked:not([id$="-q0"])))
+.checkout-btn {
+    display: none;
+}
+
+/* =========================================
+   21. CART QUANTITY DISPLAY
+========================================= */
+
+
+/* Pizza Quantity */
+
+body:has(#pizza-q1:checked) .selected-pizza {
+    --line-qty: 1;
+}
+
+body:has(#pizza-q2:checked) .selected-pizza {
+    --line-qty: 2;
+}
+
+body:has(#pizza-q3:checked) .selected-pizza {
+    --line-qty: 3;
+}
+
+body:has(#pizza-q4:checked) .selected-pizza {
+    --line-qty: 4;
+}
+
+body:has(#pizza-q5:checked) .selected-pizza {
+    --line-qty: 5;
+}
+
+
+/* Burger Quantity */
+
+body:has(#burger-q1:checked) .selected-burger {
+    --line-qty: 1;
+}
+
+body:has(#burger-q2:checked) .selected-burger {
+    --line-qty: 2;
+}
+
+body:has(#burger-q3:checked) .selected-burger {
+    --line-qty: 3;
+}
+
+body:has(#burger-q4:checked) .selected-burger {
+    --line-qty: 4;
+}
+
+body:has(#burger-q5:checked) .selected-burger {
+    --line-qty: 5;
+}
+
+
+/* Biryani Quantity */
+
+body:has(#biryani-q1:checked) .selected-biryani {
+    --line-qty: 1;
+}
+
+body:has(#biryani-q2:checked) .selected-biryani {
+    --line-qty: 2;
+}
+
+body:has(#biryani-q3:checked) .selected-biryani {
+    --line-qty: 3;
+}
+
+body:has(#biryani-q4:checked) .selected-biryani {
+    --line-qty: 4;
+}
+
+body:has(#biryani-q5:checked) .selected-biryani {
+    --line-qty: 5;
+}
+
+
+/* Noodles Quantity */
+
+body:has(#noodles-q1:checked) .selected-noodles {
+    --line-qty: 1;
+}
+
+body:has(#noodles-q2:checked) .selected-noodles {
+    --line-qty: 2;
+}
+
+body:has(#noodles-q3:checked) .selected-noodles {
+    --line-qty: 3;
+}
+
+body:has(#noodles-q4:checked) .selected-noodles {
+    --line-qty: 4;
+}
+
+body:has(#noodles-q5:checked) .selected-noodles {
+    --line-qty: 5;
+}
+
+
+/* Chocolate Cake Quantity */
+
+body:has(#dessert-q1:checked) .selected-dessert {
+    --line-qty: 1;
+}
+
+body:has(#dessert-q2:checked) .selected-dessert {
+    --line-qty: 2;
+}
+
+body:has(#dessert-q3:checked) .selected-dessert {
+    --line-qty: 3;
+}
+
+body:has(#dessert-q4:checked) .selected-dessert {
+    --line-qty: 4;
+}
+
+body:has(#dessert-q5:checked) .selected-dessert {
+    --line-qty: 5;
+}
+
+
+/* Fresh Mojito Quantity */
+
+body:has(#drinks-q1:checked) .selected-drinks {
+    --line-qty: 1;
+}
+
+body:has(#drinks-q2:checked) .selected-drinks {
+    --line-qty: 2;
+}
+
+body:has(#drinks-q3:checked) .selected-drinks {
+    --line-qty: 3;
+}
+
+body:has(#drinks-q4:checked) .selected-drinks {
+    --line-qty: 4;
+}
+
+body:has(#drinks-q5:checked) .selected-drinks {
+    --line-qty: 5;
+}
+
+
+/* Pasta Quantity */
+
+body:has(#pasta-q1:checked) .selected-pasta {
+    --line-qty: 1;
+}
+
+body:has(#pasta-q2:checked) .selected-pasta {
+    --line-qty: 2;
+}
+
+body:has(#pasta-q3:checked) .selected-pasta {
+    --line-qty: 3;
+}
+
+body:has(#pasta-q4:checked) .selected-pasta {
+    --line-qty: 4;
+}
+
+body:has(#pasta-q5:checked) .selected-pasta {
+    --line-qty: 5;
+}
+
+
+/* French Fries Quantity */
+
+body:has(#fries-q1:checked) .selected-fries {
+    --line-qty: 1;
+}
+
+body:has(#fries-q2:checked) .selected-fries {
+    --line-qty: 2;
+}
+
+body:has(#fries-q3:checked) .selected-fries {
+    --line-qty: 3;
+}
+
+body:has(#fries-q4:checked) .selected-fries {
+    --line-qty: 4;
+}
+
+body:has(#fries-q5:checked) .selected-fries {
+    --line-qty: 5;
+}
+
+
+/* Momos Quantity */
+
+body:has(#momos-q1:checked) .selected-momos {
+    --line-qty: 1;
+}
+
+body:has(#momos-q2:checked) .selected-momos {
+    --line-qty: 2;
+}
+
+body:has(#momos-q3:checked) .selected-momos {
+    --line-qty: 3;
+}
+
+body:has(#momos-q4:checked) .selected-momos {
+    --line-qty: 4;
+}
+
+body:has(#momos-q5:checked) .selected-momos {
+    --line-qty: 5;
+}
+
+
+/* Display Quantity Using CSS Counter */
+
+.line-quantity {
+    counter-reset: foodQuantity var(--line-qty, 0);
+}
+
+.line-quantity::after {
+    content: counter(foodQuantity);
+}
+
+/* =========================================
+   22. INDIVIDUAL FOOD PRICE CALCULATIONS
+========================================= */
+
+
+/* Pizza Unit Price */
+
+.selected-pizza {
+    --unit-price: 299;
+}
+
+
+/* Burger Unit Price */
+
+.selected-burger {
+    --unit-price: 149;
+}
+
+
+/* Biryani Unit Price */
+
+.selected-biryani {
+    --unit-price: 249;
+}
+
+
+/* Noodles Unit Price */
+
+.selected-noodles {
+    --unit-price: 179;
+}
+
+
+/* Chocolate Cake Unit Price */
+
+.selected-dessert {
+    --unit-price: 129;
+}
+
+
+/* Fresh Mojito Unit Price */
+
+.selected-drinks {
+    --unit-price: 99;
+}
+
+
+/* Pasta Unit Price */
+
+.selected-pasta {
+    --unit-price: 219;
+}
+
+
+/* French Fries Unit Price */
+
+.selected-fries {
+    --unit-price: 89;
+}
+
+
+/* Momos Unit Price */
+
+.selected-momos {
+    --unit-price: 119;
+}
+
+/* Calculate Individual Item Total */
+
+.cart-item {
+
+    --line-total: calc(
+        var(--unit-price, 0) *
+        var(--line-qty, 0)
+    );
+
+}
+
+
+/* Display Calculated Price */
+
+.cart-price {
+
+    counter-reset: itemPrice var(--line-total, 0);
+
+    color: var(--primary-dark);
+
+    font-size: 1.1rem;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+
+}
+
+
+/* Display Rupee Symbol and Price */
+
+.cart-price::after {
+
+    content: "₹" counter(itemPrice);
+
+}
+
+/* =========================================
+   23. GLOBAL CART CALCULATIONS
+========================================= */
+
+body {
+
+    /* Default Quantities */
+
+    --pizza-qty: 0;
+    --burger-qty: 0;
+    --biryani-qty: 0;
+    --noodles-qty: 0;
+    --dessert-qty: 0;
+    --drinks-qty: 0;
+    --pasta-qty: 0;
+    --fries-qty: 0;
+    --momos-qty: 0;
+
+
+    /* Individual Food Amounts */
+
+    --pizza-amount: calc(299 * var(--pizza-qty));
+
+    --burger-amount: calc(149 * var(--burger-qty));
+
+    --biryani-amount: calc(249 * var(--biryani-qty));
+
+    --noodles-amount: calc(179 * var(--noodles-qty));
+
+    --dessert-amount: calc(129 * var(--dessert-qty));
+
+    --drinks-amount: calc(99 * var(--drinks-qty));
+
+    --pasta-amount: calc(219 * var(--pasta-qty));
+
+    --fries-amount: calc(89 * var(--fries-qty));
+
+    --momos-amount: calc(119 * var(--momos-qty));
+
+
+    /* Default Charges */
+
+    --delivery: 0;
+    --packaging: 0;
+
+
+    /* Total Quantity */
+
+    --item-count: calc(
+        var(--pizza-qty) +
+        var(--burger-qty) +
+        var(--biryani-qty) +
+        var(--noodles-qty) +
+        var(--dessert-qty) +
+        var(--drinks-qty) +
+        var(--pasta-qty) +
+        var(--fries-qty) +
+        var(--momos-qty)
+    );
+
+
+    /* Subtotal */
+
+    --subtotal: calc(
+        var(--pizza-amount) +
+        var(--burger-amount) +
+        var(--biryani-amount) +
+        var(--noodles-amount) +
+        var(--dessert-amount) +
+        var(--drinks-amount) +
+        var(--pasta-amount) +
+        var(--fries-amount) +
+        var(--momos-amount)
+    );
+
+
+    /* Final Payable Amount */
+
+    --total: calc(
+        var(--subtotal) +
+        var(--delivery) +
+        var(--packaging)
+    );
+
+}
+/* =========================================
+   24. GLOBAL FOOD QUANTITY STATES
+========================================= */
+
+
+/* Pizza */
+
+body:has(#pizza-q1:checked) { --pizza-qty: 1; }
+body:has(#pizza-q2:checked) { --pizza-qty: 2; }
+body:has(#pizza-q3:checked) { --pizza-qty: 3; }
+body:has(#pizza-q4:checked) { --pizza-qty: 4; }
+body:has(#pizza-q5:checked) { --pizza-qty: 5; }
+
+
+/* Burger */
+
+body:has(#burger-q1:checked) { --burger-qty: 1; }
+body:has(#burger-q2:checked) { --burger-qty: 2; }
+body:has(#burger-q3:checked) { --burger-qty: 3; }
+body:has(#burger-q4:checked) { --burger-qty: 4; }
+body:has(#burger-q5:checked) { --burger-qty: 5; }
+
+
+/* Biryani */
+
+body:has(#biryani-q1:checked) { --biryani-qty: 1; }
+body:has(#biryani-q2:checked) { --biryani-qty: 2; }
+body:has(#biryani-q3:checked) { --biryani-qty: 3; }
+body:has(#biryani-q4:checked) { --biryani-qty: 4; }
+body:has(#biryani-q5:checked) { --biryani-qty: 5; }
+
+
+/* Hakka Noodles */
+
+body:has(#noodles-q1:checked) { --noodles-qty: 1; }
+body:has(#noodles-q2:checked) { --noodles-qty: 2; }
+body:has(#noodles-q3:checked) { --noodles-qty: 3; }
+body:has(#noodles-q4:checked) { --noodles-qty: 4; }
+body:has(#noodles-q5:checked) { --noodles-qty: 5; }
+
+
+/* Chocolate Cake */
+
+body:has(#dessert-q1:checked) { --dessert-qty: 1; }
+body:has(#dessert-q2:checked) { --dessert-qty: 2; }
+body:has(#dessert-q3:checked) { --dessert-qty: 3; }
+body:has(#dessert-q4:checked) { --dessert-qty: 4; }
+body:has(#dessert-q5:checked) { --dessert-qty: 5; }
+
+
+/* Fresh Mojito */
+
+body:has(#drinks-q1:checked) { --drinks-qty: 1; }
+body:has(#drinks-q2:checked) { --drinks-qty: 2; }
+body:has(#drinks-q3:checked) { --drinks-qty: 3; }
+body:has(#drinks-q4:checked) { --drinks-qty: 4; }
+body:has(#drinks-q5:checked) { --drinks-qty: 5; }
+
+
+/* White Sauce Pasta */
+
+body:has(#pasta-q1:checked) { --pasta-qty: 1; }
+body:has(#pasta-q2:checked) { --pasta-qty: 2; }
+body:has(#pasta-q3:checked) { --pasta-qty: 3; }
+body:has(#pasta-q4:checked) { --pasta-qty: 4; }
+body:has(#pasta-q5:checked) { --pasta-qty: 5; }
+
+
+/* French Fries */
+
+body:has(#fries-q1:checked) { --fries-qty: 1; }
+body:has(#fries-q2:checked) { --fries-qty: 2; }
+body:has(#fries-q3:checked) { --fries-qty: 3; }
+body:has(#fries-q4:checked) { --fries-qty: 4; }
+body:has(#fries-q5:checked) { --fries-qty: 5; }
+
+
+/* Steamed Momos */
+
+body:has(#momos-q1:checked) { --momos-qty: 1; }
+body:has(#momos-q2:checked) { --momos-qty: 2; }
+body:has(#momos-q3:checked) { --momos-qty: 3; }
+body:has(#momos-q4:checked) { --momos-qty: 4; }
+body:has(#momos-q5:checked) { --momos-qty: 5; }
+
+/* =========================================
+   25. DELIVERY AND PACKAGING CHARGES
+========================================= */
+
+
+/* Apply Charges Only When Cart Contains Food */
+
+body:has(.qty-radio:checked:not([id$="-q0"])) {
+
+    --delivery: 40;
+
+    --packaging: 20;
+
+}
+
+/* =========================================
+   26. ORDER SUMMARY DISPLAY
+========================================= */
+
+
+/* Navigation Cart Counter */
+
+.cart-count {
+
+    counter-reset: navigationCount var(--item-count);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+
+    background: var(--primary-dark);
+    color: var(--white);
+
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+
+}
+
+.cart-count::after {
+    content: counter(navigationCount);
+}
+
+
+/* Total Quantity */
+
+.summary-count {
+    counter-reset: summaryCount var(--item-count);
+}
+
+.summary-count::after {
+    content: counter(summaryCount);
+}
+
+
+/* Subtotal */
+
+.cart-subtotal {
+    counter-reset: subtotalValue var(--subtotal);
+}
+
+.cart-subtotal::after {
+    content: "₹" counter(subtotalValue);
+}
+
+
+/* Delivery Charge */
+
+.delivery-charge {
+    counter-reset: deliveryValue var(--delivery);
+}
+
+.delivery-charge::after {
+    content: "₹" counter(deliveryValue);
+}
+
+
+/* Packaging Charge */
+
+.packaging-charge {
+    counter-reset: packagingValue var(--packaging);
+}
+
+.packaging-charge::after {
+    content: "₹" counter(packagingValue);
+}
+
+
+/* Final Total Amount */
+
+.total-amount {
+
+    counter-reset: finalAmount var(--total);
+
+    color: var(--primary-dark);
+    font-size: 1.7rem;
+    font-weight: 800;
+    white-space: nowrap;
+
+}
+
+.total-amount::after {
+    content: "₹" counter(finalAmount);
+}
+
+/* =========================================
+   27. CHECKOUT SECTION
+========================================= */
+
+.checkout-section {
+    background: var(--background);
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 2rem;
+}
+
+
+/* Checkout Form */
+
+.checkout-form {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.checkout-form h3 {
+    font-size: 1.35rem;
+    color: var(--heading);
+    margin-bottom: 1.5rem;
+}
+
+.checkout-form h3:not(:first-child) {
+    margin-top: 2rem;
+}
+
+
+/* Form Grid */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* Form Labels */
+
+.form-group label {
+    color: var(--heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+
+/* Input Fields */
+
+.form-group input,
+.form-group textarea {
+
+    width: 100%;
+    padding: 13px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #FAFAFA;
+    color: var(--heading);
+
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+
+    outline: none;
+    transition: var(--transition);
+
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+
+    border-color: var(--primary);
+
+    background: var(--white);
+
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.12);
+
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9CA3AF;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* =========================================
+   28. PAYMENT METHOD DESIGN
+========================================= */
+
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+
+/* Individual Payment Option */
+
+.payment-option {
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 16px;
+
+    border: 2px solid var(--border);
+    border-radius: 12px;
+
+    cursor: pointer;
+    transition: var(--transition);
+
+}
+
+.payment-option:hover {
+    border-color: var(--primary);
+    background: var(--background);
+}
+
+
+/* Selected Payment Option */
+
+.payment-option:has(input:checked) {
+
+    border-color: var(--primary);
+    background: #FFF7ED;
+
+}
+
+
+/* Radio Button */
+
+.payment-option input {
+
+    width: 18px;
+    height: 18px;
+
+    accent-color: var(--primary-dark);
+    flex-shrink: 0;
+
+}
+
+
+/* Payment Icon */
+
+.payment-icon {
+    font-size: 1.8rem;
+}
+
+
+/* Payment Information */
+
+.payment-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.payment-info strong {
+    color: var(--heading);
+    font-size: 0.95rem;
+}
+
+.payment-info small {
+    color: var(--text);
+    font-size: 0.8rem;
+}
+
+
+/* Terms and Conditions */
+
+.terms-checkbox {
+
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin: 1.75rem 0;
+
+    font-size: 0.85rem;
+    color: var(--text);
+
+    cursor: pointer;
+
+}
+
+.terms-checkbox input {
+
+    width: 18px;
+    height: 18px;
+
+    accent-color: var(--primary-dark);
+
+    flex-shrink: 0;
+
+}
+
+
+/* Place Order Button */
+
+.place-order-btn {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    padding: 16px;
+
+    border: none;
+
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+.checkout-note {
+
+    margin-top: 1rem;
+
+    text-align: center;
+
+    color: var(--text);
+
+    font-size: 0.8rem;
+
+}
+
+/* =========================================
+   29. CHECKOUT CART INTEGRATION
+========================================= */
+
+
+/* Display Final Order Amount */
+
+.checkout-total {
+
+    counter-reset: checkoutAmount var(--total, 0);
+
+}
+
+.checkout-total::after {
+
+    content: "₹" counter(checkoutAmount);
+
+}
+
+
+/* Empty Cart Notice */
+
+.checkout-empty-notice {
+
+    display: none;
+
+    padding: 15px;
+
+    background: #FEE2E2;
+    color: #B91C1C;
+
+    border-radius: 10px;
+
+    text-align: center;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+}
+
+
+/* Hide Place Order Button When Cart Is Empty */
+
+body:not(:has(.qty-radio:checked:not([id$="-q0"])))
+.place-order-btn {
+
+    display: none;
+
+}
+
+
+/* Display Empty Cart Warning */
+
+body:not(:has(.qty-radio:checked:not([id$="-q0"])))
+.checkout-empty-notice {
+
+    display: block;
+
+}
+
+
+/* Checkout Sidebar */
+
+.checkout-sidebar {
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    position: sticky;
+    top: 110px;
+
+}
+
+
+/* Checkout Order Summary */
+
+.checkout-summary,
+.delivery-information {
+
+    background: var(--white);
+
+    padding: 2rem;
+
+    border-radius: 20px;
+
+    box-shadow: var(--shadow);
+
+}
+
+.checkout-summary h3,
+.delivery-information h3 {
+
+    color: var(--heading);
+
+    font-size: 1.3rem;
+
+    margin-bottom: 1.5rem;
+
+}
+
+.checkout-summary .btn {
+
+    display: block;
+
+    width: 100%;
+
+    text-align: center;
+
+}
+
+
+/* Delivery Features */
+
+.delivery-feature {
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.delivery-feature:last-child {
+    border-bottom: none;
+}
+
+.delivery-feature > span {
+    font-size: 1.8rem;
+}
+
+.delivery-feature strong {
+
+    color: var(--heading);
+
+    font-size: 0.95rem;
+
+}
+
+.delivery-feature p {
+
+    color: var(--text);
+
+    font-size: 0.8rem;
+
+    margin-top: 4px;
+
+}
+
+/* =========================================
+   30. ORDER CONFIRMATION POPUP
+========================================= */
+
+.confirmation-overlay {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    padding: 20px;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow-y: auto;
+
+}
+
+
+/* Show Confirmation */
+
+.confirmation-overlay:target {
+
+    display: flex;
+
+}
+
+
+/* Confirmation Box */
+
+.confirmation-box {
+
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: var(--white);
+
+    padding: 2.5rem;
+
+    border-radius: 24px;
+
+    text-align: center;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+    animation: confirmationAppear 0.4s ease;
+
+}
+
+
+/* Success Icon */
+
+.confirmation-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 85px;
+    height: 85px;
+
+    margin: 0 auto 1.5rem;
+
+    border-radius: 50%;
+
+    background: #DCFCE7;
+    color: #16A34A;
+
+    font-size: 3rem;
+    font-weight: 800;
+
+}
+
+
+/* Confirmation Text */
+
+.confirmation-box h2 {
+
+    color: var(--heading);
+
+    font-size: 1.8rem;
+
+    margin-bottom: 1rem;
+
+}
+
+.confirmation-box > p {
+
+    color: var(--text);
+
+    line-height: 1.7;
+
+    margin-bottom: 1.5rem;
+
+}
+
+
+/* Order Details */
+
+.confirmation-details {
+
+    background: var(--background);
+
+    padding: 1.25rem;
+
+    border-radius: 12px;
+
+    margin-bottom: 1.5rem;
+
+    text-align: left;
+
+}
+
+.confirmation-details p {
+
+    font-size: 0.9rem;
+
+    color: var(--heading);
+
+    margin-bottom: 10px;
+
+}
+
+.confirmation-details p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Confirmation Buttons */
+
+.confirmation-box .btn {
+
+    display: block;
+
+    width: 100%;
+
+    margin-top: 12px;
+
+}
+
+
+/* Popup Animation */
+
+@keyframes confirmationAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(25px) scale(0.95);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .confirmation-box {
+        animation: none;
+    }
+
+}
+
+/* =========================================
+   31. CHECKOUT RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .checkout-form {
+
+        padding: 2rem;
+
+    }
+
+    .checkout-summary,
+    .delivery-information {
+
+        padding: 1.5rem;
+
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .checkout-layout {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .checkout-sidebar {
+
+        position: static;
+
+    }
+
+    .checkout-form {
+
+        padding: 1.5rem;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .form-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .checkout-form,
+    .checkout-summary,
+    .delivery-information {
+
+        padding: 1.25rem;
+
+    }
+
+    .checkout-form h3 {
+
+        font-size: 1.15rem;
+
+    }
+
+    .payment-option {
+
+        padding: 12px;
+
+        gap: 10px;
+
+    }
+
+    .payment-icon {
+
+        font-size: 1.4rem;
+
+    }
+
+    .confirmation-box {
+
+        padding: 1.5rem;
+
+    }
+
+    .confirmation-box h2 {
+
+        font-size: 1.4rem;
+
+    }
+
+    .place-order-btn {
+
+        font-size: 0.9rem;
+
+    }
+
+}
